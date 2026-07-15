@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { navItems } from "./navigation";
 import { profile } from "~/data/profile";
+import { withBase } from "~/utils/base";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -91,7 +92,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </nav>
 
             <a
-              href={profile.resume}
+              href={withBase(profile.resume)}
               target="_blank"
               rel="noreferrer noopener"
               onClick={onClose}

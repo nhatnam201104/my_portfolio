@@ -6,6 +6,7 @@ import { ProjectPreview } from "./ProjectPreview";
 import { Reveal } from "~/components/ui/Reveal";
 import { TechTag } from "~/components/ui/TechTag";
 import type { CaseStudy as CaseStudyData } from "~/data/types";
+import { withBase } from "~/utils/base";
 
 interface CaseStudyProps {
   study: CaseStudyData;
@@ -149,7 +150,7 @@ export function CaseStudy({ study }: CaseStudyProps) {
               <div key={screenshot.label}>
                 {screenshot.src ? (
                   <img
-                    src={screenshot.src}
+                    src={withBase(screenshot.src)}
                     alt={screenshot.label}
                     width={1600}
                     height={1000}

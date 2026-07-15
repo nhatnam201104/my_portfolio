@@ -4,6 +4,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "@remix-run/reac
 import { Footer } from "~/components/layout/Footer";
 import { Header } from "~/components/layout/Header";
 import { SkipLink } from "~/components/layout/SkipLink";
+import { withBase } from "~/utils/base";
 import styles from "./tailwind.css?url";
 
 export const links: LinksFunction = () => [
@@ -18,7 +19,7 @@ export const links: LinksFunction = () => [
     href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
   },
   { rel: "stylesheet", href: styles },
-  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  { rel: "icon", type: "image/svg+xml", href: withBase("/favicon.svg") },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {

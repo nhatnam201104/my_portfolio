@@ -3,6 +3,7 @@ import { ArrowRight, Download, Github, Linkedin } from "lucide-react";
 import { IconLink } from "~/components/ui/IconLink";
 import { Reveal } from "~/components/ui/Reveal";
 import { profile } from "~/data/profile";
+import { withBase } from "~/utils/base";
 
 /** Above-the-fold introduction. */
 export function Hero() {
@@ -61,7 +62,11 @@ export function Hero() {
             {profile.linkedin ? (
               <IconLink href={profile.linkedin} label="LinkedIn" icon={Linkedin} />
             ) : null}
-            <IconLink href={profile.resume} label="Download résumé" icon={Download} />
+            <IconLink
+              href={withBase(profile.resume)}
+              label="Download résumé"
+              icon={Download}
+            />
           </div>
         </div>
       </Reveal>

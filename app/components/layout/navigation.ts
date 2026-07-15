@@ -1,4 +1,5 @@
 import { experience } from "~/data/experience";
+import { withBase } from "~/utils/base";
 
 export interface NavItem {
   label: string;
@@ -8,11 +9,11 @@ export interface NavItem {
 }
 
 const ALL_NAV_ITEMS: NavItem[] = [
-  { label: "About", sectionId: "about", href: "/#about" },
-  { label: "Experience", sectionId: "experience", href: "/#experience" },
-  { label: "Projects", sectionId: "projects", href: "/#projects" },
-  { label: "Skills", sectionId: "skills", href: "/#skills" },
-  { label: "Contact", sectionId: "contact", href: "/#contact" },
+  { label: "About", sectionId: "about", href: withBase("/#about") },
+  { label: "Experience", sectionId: "experience", href: withBase("/#experience") },
+  { label: "Projects", sectionId: "projects", href: withBase("/#projects") },
+  { label: "Skills", sectionId: "skills", href: withBase("/#skills") },
+  { label: "Contact", sectionId: "contact", href: withBase("/#contact") },
 ];
 
 /** Nav items whose backing section actually has data. */

@@ -1,3 +1,5 @@
+import { withBase } from "~/utils/base";
+
 interface ProjectPreviewProps {
   variant: "lms" | "map";
   label: string;
@@ -25,7 +27,7 @@ export function ProjectPreview({ variant, label, image }: ProjectPreviewProps) {
 
       {image ? (
         <img
-          src={image}
+          src={withBase(image)}
           alt={label}
           width={1600}
           height={1000}

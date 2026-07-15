@@ -17,6 +17,8 @@ export const profile: Profile = {
   resume: "/resume.pdf",
 };
 
-/** Canonical production URL — replace once the site is deployed. */
-// TODO: Confirm project detail — set the deployed domain.
-export const SITE_URL = "http://localhost:5173";
+/**
+ * Canonical production URL, including the /porfolio base path.
+ * Must stay in sync with BASE_PATH in vite.config.ts.
+ */
+export const SITE_URL = "https://dnnamtech.site/porfolio";

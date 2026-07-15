@@ -7,6 +7,7 @@ import { navItems } from "./navigation";
 import { useActiveSection } from "~/hooks/useActiveSection";
 import { useScrolled } from "~/hooks/useScrolled";
 import { profile } from "~/data/profile";
+import { withBase } from "~/utils/base";
 
 const NO_SECTIONS: string[] = [];
 
@@ -65,7 +66,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <a
-            href={profile.resume}
+            href={withBase(profile.resume)}
             target="_blank"
             rel="noreferrer noopener"
             className="hidden rounded-md border border-accent px-4 py-2 font-mono text-sm text-accent transition-colors hover:bg-accent-soft md:inline-block"
