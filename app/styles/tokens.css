@@ -1,0 +1,23 @@
+/*
+ * Design tokens — single source of truth for the visual system.
+ * Values are RGB channel triplets so Tailwind can apply alpha via rgb(var(--x) / a).
+ */
+:root {
+  /* Deep navy surfaces */
+  --c-surface: 9 15 28; /* page background */
+  --c-surface-soft: 15 23 42; /* raised panels, cards */
+  --c-surface-raised: 21 31 55; /* hover / overlay layer */
+
+  /* Type */
+  --c-heading: 228 236 250;
+  --c-body: 151 168 197;
+  --c-muted: 106 121 150;
+
+  /* Mint-cyan accent */
+  --c-accent: 94 234 212;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
