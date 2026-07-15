@@ -7,7 +7,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
  * (e.g. https://dnnamtech.site/porfolio). Change it here only —
  * app code reads it back via import.meta.env.BASE_URL.
  */
-const BASE_PATH = "/porfolio";
+const BASE_PATH = "/portfolio";
 
 export default defineConfig({
   base: `${BASE_PATH}/`,

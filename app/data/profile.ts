@@ -21,4 +21,4 @@ export const profile: Profile = {
  * Canonical production URL, including the /porfolio base path.
  * Must stay in sync with BASE_PATH in vite.config.ts.
  */
-export const SITE_URL = "https://dnnamtech.site/porfolio";
+export const SITE_URL = "https://dnnamtech.site/portfolio";
