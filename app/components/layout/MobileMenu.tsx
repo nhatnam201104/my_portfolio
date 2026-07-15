@@ -3,8 +3,10 @@ import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { navItems } from "./navigation";
+import { PreferenceControls } from "./PreferenceControls";
 import { profile } from "~/data/profile";
 import { withBase } from "~/utils/base";
+import { usePreferences } from "~/contexts/Preferences";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -13,6 +15,7 @@ interface MobileMenuProps {
 
 /** Slide-in navigation panel for small screens. */
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const { t } = usePreferences();
   const prefersReducedMotion = useReducedMotion();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -44,7 +47,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <>
           <motion.button
             type="button"
-            aria-label="Close menu"
+            aria-label={t.closeMenu}
             tabIndex={-1}
             className="fixed inset-0 z-40 bg-surface/70 backdrop-blur-sm md:hidden"
             onClick={onClose}
@@ -55,7 +58,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Site navigation"
+            aria-label={t.siteNavigation}
             className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,80vw)] flex-col border-l border-edge bg-surface-soft p-8 shadow-card md:hidden"
             initial={prefersReducedMotion ? { x: 0 } : { x: "100%" }}
             animate={{ x: 0 }}
@@ -66,13 +69,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              aria-label="Close menu"
+              aria-label={t.closeMenu}
               className="mb-8 inline-flex h-11 w-11 items-center justify-center self-end rounded-md text-heading hover:text-accent"
             >
               <X aria-hidden="true" className="h-6 w-6" />
             </button>
 
-            <nav aria-label="Mobile navigation">
+            <nav aria-label={t.mobileNavigation}>
               <ul className="flex flex-col gap-2">
                 {navItems.map((item, index) => (
                   <li key={item.sectionId}>
@@ -84,7 +87,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       <span aria-hidden="true" className="font-mono text-sm text-accent">
                         0{index + 1}.
                       </span>
-                      {item.label}
+                      {t.nav[index]}
                     </a>
                   </li>
                 ))}
@@ -98,8 +101,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               onClick={onClose}
               className="mt-8 rounded-md border border-accent px-6 py-3 text-center font-mono text-sm text-accent transition-colors hover:bg-accent-soft"
             >
-              Resume
+              {t.resume}
             </a>
+            <div className="mt-4"><PreferenceControls mobile /></div>
           </motion.div>
         </>
       ) : null}

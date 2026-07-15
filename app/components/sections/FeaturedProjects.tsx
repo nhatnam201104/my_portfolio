@@ -5,11 +5,13 @@ import { ProjectPreview } from "~/components/projects/ProjectPreview";
 import { Reveal } from "~/components/ui/Reveal";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { TechTag } from "~/components/ui/TechTag";
-import { featuredProjects } from "~/data/projects";
+import { getFeaturedProjects } from "~/data/localized-projects";
 import type { FeaturedProject } from "~/data/types";
+import { usePreferences } from "~/contexts/Preferences";
 
 /** Case-study style presentation of the two flagship projects. */
 export function FeaturedProjects() {
+  const { locale, t } = usePreferences();
   return (
     <section
       id="projects"
@@ -18,12 +20,12 @@ export function FeaturedProjects() {
     >
       <Reveal>
         <SectionHeading index="03" id="projects-heading">
-          Featured Projects
+          {t.projects}
         </SectionHeading>
       </Reveal>
 
       <div className="space-y-24">
-        {featuredProjects.map((project, index) => (
+        {getFeaturedProjects(locale).map((project, index) => (
           <FeaturedProjectCard
             key={project.slug}
             project={project}
@@ -41,6 +43,7 @@ interface FeaturedProjectCardProps {
 }
 
 function FeaturedProjectCard({ project, isReversed }: FeaturedProjectCardProps) {
+  const { t } = usePreferences();
   return (
     <Reveal>
       <article
@@ -51,19 +54,19 @@ function FeaturedProjectCard({ project, isReversed }: FeaturedProjectCardProps) 
       >
         <Link
           to={project.caseStudyPath}
-          aria-label={`${project.name} case study`}
+          aria-label={`${project.name} — ${t.projectCaseStudy}`}
           className="group block rounded-lg transition-transform duration-300 ease-out-expo hover:-translate-y-1.5 focus-visible:-translate-y-1.5"
         >
           <ProjectPreview
             variant={project.previewVariant}
-            label={`${project.name} preview`}
+            label={`${project.name} — ${t.projectPreview}`}
             image={project.previewImage}
           />
         </Link>
 
         <div>
           <p className="font-mono text-xs text-accent">
-            Featured project · {project.timeframe}
+            {t.featuredProject} · {project.timeframe}
           </p>
           <h3 className="mt-2 font-display text-2xl font-semibold text-heading">
             <Link
@@ -78,12 +81,12 @@ function FeaturedProjectCard({ project, isReversed }: FeaturedProjectCardProps) 
           <div className="mt-5 rounded-lg border border-edge bg-surface-soft p-5 shadow-card">
             <p className="text-sm leading-relaxed">{project.problem}</p>
             <p className="mt-3 text-sm leading-relaxed">
-              <span className="font-mono text-xs text-accent">My role — </span>
+              <span className="font-mono text-xs text-accent">{t.myRole} — </span>
               {project.role}
             </p>
           </div>
 
-          <ul className="mt-5 space-y-2" aria-label="Key highlights">
+          <ul className="mt-5 space-y-2" aria-label={t.keyHighlights}>
             {project.highlights.slice(0, 4).map((highlight) => (
               <li key={highlight} className="flex gap-3 text-sm leading-relaxed">
                 <span
@@ -95,7 +98,7 @@ function FeaturedProjectCard({ project, isReversed }: FeaturedProjectCardProps) 
             ))}
           </ul>
 
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.technologiesUsed}>
             {project.technologies.map((tech) => (
               <TechTag key={tech}>{tech}</TechTag>
             ))}
@@ -106,7 +109,7 @@ function FeaturedProjectCard({ project, isReversed }: FeaturedProjectCardProps) 
               to={project.caseStudyPath}
               className="group inline-flex items-center gap-2 rounded-md border border-accent px-5 py-2.5 font-mono text-sm text-accent transition-colors hover:bg-accent-soft"
             >
-              Read case study
+              {t.readCaseStudy}
               <ArrowRight
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
@@ -119,7 +122,7 @@ function FeaturedProjectCard({ project, isReversed }: FeaturedProjectCardProps) 
               className="inline-flex items-center gap-2 font-mono text-sm text-body transition-colors hover:text-accent focus-visible:text-accent"
             >
               <Github aria-hidden="true" className="h-4 w-4" />
-              Source
+              {t.source}
             </a>
             {project.demo ? (
               <a
@@ -128,7 +131,7 @@ function FeaturedProjectCard({ project, isReversed }: FeaturedProjectCardProps) 
                 rel="noreferrer noopener"
                 className="font-mono text-sm text-body transition-colors hover:text-accent focus-visible:text-accent"
               >
-                Live demo
+                {t.liveDemo}
               </a>
             ) : null}
           </div>

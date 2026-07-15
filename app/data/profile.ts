@@ -7,8 +7,8 @@ import type { Profile } from "./types";
 export const profile: Profile = {
   // TODO: Confirm project detail — full display name for the site.
   name: "Nhat Nam",
-  role: "Frontend Developer",
-  tagline: "I build accessible and performant web applications.",
+  role: "Full-stack Developer",
+  tagline: "I build reliable backends and the interfaces on top of them.",
   email: "nhatnam201104@gmail.com",
   location: "Ho Chi Minh City, Vietnam",
   github: "https://github.com/nhatnam201104",

@@ -1,11 +1,15 @@
 import { Reveal } from "~/components/ui/Reveal";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { TechTag } from "~/components/ui/TechTag";
-import { experience } from "~/data/experience";
+import { usePreferences } from "~/contexts/Preferences";
+import { getExperience } from "~/data/experience";
 
 /** Timeline of work experience; hidden entirely when no data exists. */
 export function Experience() {
-  if (experience.length === 0) {
+  const { locale, t } = usePreferences();
+  const items = getExperience(locale);
+
+  if (items.length === 0) {
     return null;
   }
 
@@ -17,12 +21,12 @@ export function Experience() {
     >
       <Reveal>
         <SectionHeading index="02" id="experience-heading">
-          Experience
+          {t.experience}
         </SectionHeading>
       </Reveal>
 
       <ol className="relative ml-2 space-y-12 border-l border-edge pl-8">
-        {experience.map((item, index) => (
+        {items.map((item, index) => (
           <li key={`${item.company}-${item.start}`} className="relative">
             <span
               aria-hidden="true"
@@ -48,7 +52,7 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.technologiesUsed}>
                 {item.technologies.map((tech) => (
                   <TechTag key={tech}>{tech}</TechTag>
                 ))}

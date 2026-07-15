@@ -14,7 +14,7 @@ export const meta: MetaFunction = () => [
   ...buildPageMeta({
     title: `${profile.name} — ${profile.role}`,
     description:
-      "Frontend Developer building accessible, performant web applications with React, TypeScript, and the modern web ecosystem.",
+      "Full-stack developer with a backend focus — designing REST APIs, data models, and real-time systems with Node.js, Express, and Prisma, and building the React interfaces on top.",
     path: "/",
   }),
   {

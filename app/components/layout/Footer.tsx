@@ -1,10 +1,12 @@
 import { Github, Linkedin } from "lucide-react";
 
 import { IconLink } from "~/components/ui/IconLink";
+import { usePreferences } from "~/contexts/Preferences";
 import { profile } from "~/data/profile";
 
 /** Minimal site footer. */
 export function Footer() {
+  const { t } = usePreferences();
   const year = new Date().getFullYear();
 
   return (
@@ -17,7 +19,7 @@ export function Footer() {
           ) : null}
         </div>
         <p className="font-mono text-xs text-muted">
-          © {year} {profile.name}. Built with React &amp; Remix.
+          © {year} {profile.name}. {t.footer}
         </p>
       </div>
     </footer>

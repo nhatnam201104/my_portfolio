@@ -21,7 +21,7 @@ export default {
           DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",
           soft: "rgb(var(--c-accent) / 0.1)",
         },
-        edge: "rgb(255 255 255 / 0.08)",
+        edge: "rgb(var(--c-edge))",
       },
       fontFamily: {
         sans: [
@@ -65,8 +65,8 @@ export default {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       boxShadow: {
-        card: "0 10px 30px -15px rgb(2 8 20 / 0.7)",
-        "card-hover": "0 20px 40px -18px rgb(2 8 20 / 0.8)",
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
       },
     },
   },

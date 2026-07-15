@@ -15,9 +15,27 @@
 
   /* Mint-cyan accent */
   --c-accent: 94 234 212;
+  --c-edge: 255 255 255 / 0.08;
+  --shadow-card: 0 10px 30px -15px rgb(2 8 20 / 0.7);
+  --shadow-card-hover: 0 20px 40px -18px rgb(2 8 20 / 0.8);
+  --c-grid: 255 255 255 / 0.05;
 
   /* Motion */
   --duration-fast: 150ms;
   --duration-normal: 300ms;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="light"] {
+  --c-surface: 247 250 252;
+  --c-surface-soft: 255 255 255;
+  --c-surface-raised: 237 242 247;
+  --c-heading: 20 34 55;
+  --c-body: 71 85 105;
+  --c-muted: 100 116 139;
+  --c-accent: 13 148 136;
+  --c-edge: 15 23 42 / 0.12;
+  --shadow-card: 0 10px 30px -15px rgb(15 23 42 / 0.18);
+  --shadow-card-hover: 0 20px 40px -18px rgb(15 23 42 / 0.25);
+  --c-grid: 15 23 42 / 0.08;
 }

@@ -3,6 +3,7 @@ import { ExternalLink, Folder, Github } from "lucide-react";
 import { Reveal } from "~/components/ui/Reveal";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { TechTag } from "~/components/ui/TechTag";
+import { usePreferences } from "~/contexts/Preferences";
 import { otherProjects } from "~/data/projects";
 
 /**
@@ -10,6 +11,8 @@ import { otherProjects } from "~/data/projects";
  * app/data/projects.ts → otherProjects is empty.
  */
 export function OtherProjects() {
+  const { t } = usePreferences();
+
   if (otherProjects.length === 0) {
     return null;
   }
@@ -22,7 +25,7 @@ export function OtherProjects() {
     >
       <Reveal>
         <SectionHeading index="04" id="other-projects-heading">
-          Other Projects
+          {t.otherProjects}
         </SectionHeading>
       </Reveal>
 
@@ -37,7 +40,7 @@ export function OtherProjects() {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer noopener"
-                    aria-label={`${project.name} on GitHub`}
+                    aria-label={`${project.name} — ${t.source}`}
                     className="inline-flex h-10 w-10 items-center justify-center text-body transition-colors hover:text-accent"
                   >
                     <Github aria-hidden="true" className="h-5 w-5" />
@@ -47,7 +50,7 @@ export function OtherProjects() {
                       href={project.demo}
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label={`${project.name} live demo`}
+                      aria-label={`${project.name} — ${t.liveDemo}`}
                       className="inline-flex h-10 w-10 items-center justify-center text-body transition-colors hover:text-accent"
                     >
                       <ExternalLink aria-hidden="true" className="h-5 w-5" />
@@ -59,7 +62,7 @@ export function OtherProjects() {
                 {project.name}
               </h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed">{project.description}</p>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.technologiesUsed}>
                 {project.technologies.map((tech) => (
                   <TechTag key={tech}>{tech}</TechTag>
                 ))}

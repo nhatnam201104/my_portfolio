@@ -201,7 +201,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Merchants — manage their POIs, media, and audio content, and view analytics for their stalls.",
       "Admins — approve POIs, build tours, manage users, and monitor live system activity.",
     ],
-    role: "Full-stack developer: built the Expo mobile app, both web dashboards, and the Express API including the real-time monitoring layer.",
+    role: "Full-stack developer: built the Express API including the real-time monitoring layer, plus the Expo mobile app and both web dashboards.",
     features: [
       {
         title: "GPS proximity auto-narration",

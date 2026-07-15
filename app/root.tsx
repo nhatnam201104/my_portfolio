@@ -4,6 +4,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "@remix-run/reac
 import { Footer } from "~/components/layout/Footer";
 import { Header } from "~/components/layout/Header";
 import { SkipLink } from "~/components/layout/SkipLink";
+import { PreferencesProvider } from "~/contexts/Preferences";
 import { withBase } from "~/utils/base";
 import styles from "./tailwind.css?url";
 
@@ -29,14 +30,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#090f1c" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => { try { const stored = localStorage.getItem("portfolio-theme"); const theme = stored === "light" || stored === "dark" ? stored : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = theme; } catch {} })();`,
+          }}
+        />
         <Meta />
         <Links />
       </head>
       <body>
-        <SkipLink />
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <PreferencesProvider>
+          <SkipLink />
+          <Header />
+          <main id="main-content">{children}</main>
+          <Footer />
+        </PreferencesProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
