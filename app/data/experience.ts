@@ -1,25 +1,7 @@
 import type { ExperienceItem } from "./types";
 import type { Locale } from "~/contexts/Preferences";
 
-/**
- * Work experience timeline.
- *
- * The single entry below reflects verifiable independent project work
- * (see the english-center and food-stall repositories). When real
- * employment history is available, replace or extend this list —
- * the Experience section renders whatever is here.
- *
- * Template for a new entry:
- * {
- *   company: "Company name",
- *   position: "Position title",
- *   start: "Mon YYYY",
- *   end: "Mon YYYY | Present",
- *   description: "One-sentence summary of the role.",
- *   responsibilities: ["...", "..."],
- *   technologies: ["...", "..."],
- * }
- */
+
 export const experience: ExperienceItem[] = [
   {
     company: "Independent & academic projects",
